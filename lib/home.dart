@@ -54,7 +54,12 @@ class _HomeState extends State<Home> {
     body: ListView(padding: const EdgeInsets.all(16), children: [
       const Icon(Icons.school, size: 64, color: navy),
       const SizedBox(height: 12),
-      Text(dashboard == null ? 'Welcome to StudyNest' : 'Welcome${name.isEmpty ? '' : ', $name'}', textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
+      Text(
+  name.isEmpty ? 'Welcome to StudyNest' : 'Welcome, $name',
+  textAlign: TextAlign.center,
+  style: Theme.of(context).textTheme.headlineSmall,
+),
+const SizedBox(height: 20),
       const SizedBox(height: 20),
       if (dashboard == null) ...[
         tile(Icons.school_outlined, 'Student Dashboard', () => setState(() => dashboard = 'Student')),
